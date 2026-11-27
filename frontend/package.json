@@ -1,0 +1,40 @@
+{
+  "name": "ponto-frontend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.9",
+    "@radix-ui/react-slot": "^1.5.0",
+    "@tanstack/react-query": "^5.108.4",
+    "axios": "^1.21.1",
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^1.82.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "eslint": "^9.39.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^7.3.8"
+  }
+}

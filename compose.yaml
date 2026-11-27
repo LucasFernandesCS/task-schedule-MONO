@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_USER: tasks
+      POSTGRES_DB: tasks
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no .env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - tasks_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "psql", "-U", "tasks", "-d", "tasks", "-c", "SELECT 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build:
+      context: ./backend
+      network: ${BUILD_NETWORK:-default}
+      target: api
+    environment:
+      DATABASE_URL: postgresql://tasks:${POSTGRES_PASSWORD}@db:5432/tasks
+      PORT: "3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3000}:3000"
+volumes:
+  tasks_data:

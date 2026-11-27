@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+model User {
+  id           String    @id @default(uuid()) @db.Uuid
+  name         String
+  email        String    @unique
+  passwordHash String
+  sessions     Session[]
+  created      Task[]    @relation("Creator")
+  assigned     Task[]    @relation("Assignee")
+}
+
+model Session {
+  tokenHash String   @id @db.Char(64)
+  userId    String   @db.Uuid
+  expiresAt DateTime @db.Timestamptz(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Task {
+  id          String     @id @default(uuid()) @db.Uuid
+  creatorId   String     @db.Uuid
+  assigneeId  String?    @db.Uuid
+  title       String
+  description String?
+  status      TaskStatus @default(TODO)
+  dueAt       DateTime?  @db.Timestamptz(3)
+  deletedAt   DateTime?  @db.Timestamptz(3)
+  creator     User       @relation("Creator", fields: [creatorId], references: [id], onDelete: Restrict)
+  assignee    User?      @relation("Assignee", fields: [assigneeId], references: [id], onDelete: Restrict)
+
+  @@index([assigneeId, deletedAt])
+  @@index([creatorId, deletedAt])
+}
